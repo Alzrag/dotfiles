@@ -30,6 +30,9 @@ hl.config({
 	cursor = {
 		no_hardware_cursors = true,
 	},
+	render = {
+		cm_auto_hdr = 0,
+	},
 })
 
 ---------------------
@@ -48,25 +51,34 @@ local menu = "wofi --show drun --style /home/alzrag/.config/wofi/themes/neon.css
 -- every config reload (unlike exec-once in old hyprlang, this is the Lua equivalent).
 
 hl.on("hyprland.start", function()
-	hl.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1")
-	hl.exec_cmd("/usr/bin/gnome-keyring-daemon --start --components=secrets")
-	hl.exec_cmd("/usr/bin/nm-applet")
-
-	hl.exec_cmd("/usr/bin/gnome-keyring-daemon --start --components=secrets,pkcs11,ssh,gpg")
-	hl.exec_cmd("nm-applet --indicator")
-
+	-- 1. Portal & Environment Setup
+	hl.exec_cmd("bt-agent -c NoInputNoOutput")
 	hl.exec_cmd("dbus-update-activation-environment --systemd --all")
-	hl.exec_cmd("swww-daemon &")
-	hl.exec_cmd("swww img ~/Downloads/wallpaper.jpg")
-	hl.exec_cmd("mako &")
-	hl.exec_cmd("waybar &")
-	hl.exec_cmd("hyprpaper &")
-	hl.exec_cmd("hyprctl reload")
-	hl.exec_cmd("kando &")
+	hl.exec_cmd("killall xdg-desktop-portal-hyprland xdg-desktop-portal-gtk xdg-desktop-portal")
+	hl.exec_cmd("/usr/lib/xdg-desktop-portal-hyprland &")
+	hl.exec_cmd("/usr/lib/xdg-desktop-portal-gtk &")
 
-	-- hl.exec_cmd(terminal)
-	-- hl.exec_cmd("nm-applet &")
-	-- hl.exec_cmd("waybar & hyprpaper & firefox")
+	-- 2. Authentication & Security
+	hl.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1 &")
+	hl.exec_cmd("/usr/bin/gnome-keyring-daemon --start --components=secrets,pkcs11,ssh,gpg")
+
+	-- 3. Networking & Utilities
+	hl.exec_cmd("nm-applet --indicator &")
+	hl.exec_cmd("kando &")
+	hl.exec_cmd("mako &")
+
+	-- 4. Desktop Environment (Wallpaper & Bars)
+	hl.exec_cmd("swww-daemon &")
+	hl.exec_cmd("hyprpaper &")
+	-- Ensure the background process is running before setting the image
+	hl.exec_cmd("sleep 1 && swww img ~/Downloads/wallpaper.jpg")
+	hl.exec_cmd("waybar &")
+
+	-- Note: If you are using swww for wallpaper, you likely do not need hyprpaper running simultaneously.
+	-- hl.exec_cmd("hyprpaper &")
+
+	-- 5. Finalize
+	hl.exec_cmd("hyprctl reload")
 end)
 
 -------------------------------
@@ -295,8 +307,8 @@ hl.bind("SUPER + 3", hl.dsp.exec_cmd("~/.config/hypr/scripts/switch-workspaces.s
 
 hl.bind("SUPER + SHIFT + P", hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.sh"))
 
-hl.bind("SUPER + SHIFT + left", hl.dsp.exec_cmd("~/.config/hypr/scripts/move-window-left.sh"))
-hl.bind("SUPER + SHIFT + right", hl.dsp.exec_cmd("~/.config/hypr/scripts/move-window-right.sh"))
+hl.bind("SUPER + SHIFT + left", hl.dsp.exec_cmd("/home/alzrag/.config/hypr/scripts/move-window-left.sh"))
+hl.bind("SUPER + SHIFT + right", hl.dsp.exec_cmd("/home/alzrag/.config/hypr/scripts/move-window-right.sh"))
 
 -- Move active window to a workspace with mainMod + ALT/SHIFT + [num]
 hl.bind(mainMod .. " + ALT + 1", hl.dsp.window.move({ workspace = 3 }))

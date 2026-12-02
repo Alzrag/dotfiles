@@ -6,7 +6,7 @@
     "custom/workspace-group",
     // WAYMIN_LIST_START
     "custom/waymin-refresh",
-    "custom/waymin-kitty",
+    "custom/waymin-discord",
     // WAYMIN_LIST_END
     "custom/window-class"
   ],
@@ -16,7 +16,7 @@
   "modules-right": [
     "custom/power_draw",
     "custom/audio",
-    "backlight",
+    //"backlight",
     "network",
     "clock"
   ],
@@ -80,10 +80,10 @@
         "on-click": "/home/alzrag/.config/waybar/scripts/waymin/waymin --refresh",
         "tooltip": "Refresh Taskbar Entries"
     },
-    "custom/waymin-kitty": {
+    "custom/waymin-discord": {
         "return-type": "json",
-        "exec": "/home/alzrag/.config/waybar/scripts/waymin/waymin --status kitty",
-        "on-click": "/home/alzrag/.config/waybar/scripts/waymin/waymin --menu kitty",
+        "exec": "/home/alzrag/.config/waybar/scripts/waymin/waymin --status discord",
+        "on-click": "/home/alzrag/.config/waybar/scripts/waymin/waymin --menu discord",
         "interval": 2
     },
     // WAYMIN_DEFS_END

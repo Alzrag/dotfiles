@@ -1,7 +1,7 @@
 # This file contains fish universal variable definitions.
 # VERSION: 3.0
 SETUVAR --export OLLAMA_MODELS:/mnt/homework/ollama_models/
-SETUVAR --export --path PATH:/home/alzrag/\x2epyenv/bin\x1e/home/alzrag/\x2elocal/bin\x1e/home/alzrag/bin\x1e/usr/local/bin\x1e/usr/bin
+SETUVAR --export --path PATH:/home/alzrag/\x2epyenv/bin\x1e/home/alzrag/\x2ecargo/bin\x1e/usr/local/MATLAB/R2026a/bin\x1e/home/alzrag/MATLAB/R2026a/bin\x1e/home/alzrag/intel_FPGA/quartus/quartus/bin\x1e/home/alzrag/intel_FPGA/quartus/questa_fse/bin\x1e/home/alzrag/\x2elocal/bin\x1e/home/alzrag/bin\x1e/home/alzrag/flutter/bin\x1e/home/alzrag/\x2epub\x2dcache/bin\x1e/home/alzrag/go/bin\x1e/opt/cuda/bin\x1e/home/alzrag/\x2edotnet/tools\x1e/usr/local/bin\x1e/usr/bin
 SETUVAR --export PYENV_ROOT:/home/alzrag/\x2epyenv
 SETUVAR __fish_initialized:4300
-SETUVAR --export fish_user_paths:/home/alzrag/\x2elocal/bin\x1e/home/alzrag/bin
+SETUVAR --export fish_user_paths:/home/alzrag/\x2ecargo/bin\x1e/usr/local/MATLAB/R2026a/bin\x1e/home/alzrag/MATLAB/R2026a/bin\x1e/home/alzrag/intel_FPGA/quartus/quartus/bin\x1e/home/alzrag/intel_FPGA/quartus/questa_fse/bin\x1e/home/alzrag/\x2elocal/bin\x1e/home/alzrag/bin\x1e/home/alzrag/flutter/bin\x1e/home/alzrag/\x2epub\x2dcache/bin\x1e/home/alzrag/go/bin\x1e/opt/cuda/bin\x1e/home/alzrag/\x2edotnet/tools

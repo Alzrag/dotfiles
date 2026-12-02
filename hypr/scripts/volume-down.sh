@@ -1,3 +1,3 @@
-#!/bin/bash
-wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+#!/usr/bin/env bash
+pactl set-sink-volume @DEFAULT_SINK@ -5%
 pkill -RTMIN+8 waybar
